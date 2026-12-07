@@ -1,291 +1,251 @@
 
-// BLUSH & CARRY BAG STORE
+// WhatsApp number in international format
+const WHATSAPP_NUMBER = "2348161852605";
 
-// WhatsApp number
-const WHATSAPP_NUMBER = "2348161825605";
-
-// BAG PRODUCTS
+// All 20 products
 const products = [
     {
         name: "Black Basic Bag",
         image: "black-basic-bag.jpeg",
         price: 54999,
-        category: "everyday",
-        tag: "Everyday"
+        category: "everyday"
     },
     {
         name: "Cherry Mini Bag",
         image: "cherry-mini-bag.jpeg",
         price: 59999,
-        category: "special",
-        tag: "Mini Style"
+        category: "special"
     },
     {
         name: "Crochet Bag",
         image: "crochet-bag.jpeg",
         price: 64999,
-        category: "special",
-        tag: "Special"
+        category: "special"
     },
     {
         name: "Dino Kids Backpack",
         image: "dino-kids-backpack.jpeg",
         price: 52999,
-        category: "school",
-        tag: "Kids"
+        category: "school"
     },
     {
         name: "Fanny Pack",
         image: "fanny-pack.jpeg",
         price: 49999,
-        category: "everyday",
-        tag: "Everyday"
+        category: "everyday"
     },
     {
         name: "Hermes Bag",
         image: "hermes-bag.jpeg",
         price: 189999,
-        category: "special",
-        tag: "Luxury Style"
+        category: "special"
     },
     {
         name: "Insulated Lunch Bag",
         image: "insulated-lunch-bag.jpeg",
         price: 51999,
-        category: "school",
-        tag: "Lunch Time"
+        category: "school"
     },
     {
         name: "Kids Lunch Box Bag",
         image: "kids-lunch-box-bag.jpeg",
         price: 49999,
-        category: "school",
-        tag: "Kids"
+        category: "school"
     },
     {
         name: "Mini Cartoon Bag",
         image: "mini-cartoon-bag.jpeg",
         price: 54999,
-        category: "special",
-        tag: "Cute Style"
+        category: "special"
     },
     {
         name: "Princess Pink Bag",
         image: "princess-pink-bag.jpeg",
         price: 59999,
-        category: "special",
-        tag: "Pink Collection"
+        category: "special"
     },
     {
         name: "Rolling Trolley Bag",
         image: "rolling-trolley-bag.jpeg",
         price: 89999,
-        category: "school",
-        tag: "Travel"
+        category: "school"
     },
     {
         name: "Slim Laptop Sleeve Bag",
         image: "slim-laptop-sleeve-bag.jpeg",
         price: 69999,
-        category: "school",
-        tag: "Work Ready"
+        category: "school"
     },
     {
         name: "Small Bag",
         image: "small-bag.jpeg",
         price: 49999,
-        category: "everyday",
-        tag: "Minimal"
+        category: "everyday"
     },
     {
         name: "Small Pink Purse",
         image: "small-pink-purse.jpeg",
         price: 51999,
-        category: "special",
-        tag: "Pink Collection"
+        category: "special"
     },
     {
         name: "Spiderman Kids Lunch Bag",
         image: "spiderman-kids-lunch-bag.jpeg",
         price: 54999,
-        category: "school",
-        tag: "Kids"
+        category: "school"
     },
     {
         name: "Sports Duffel Bag",
         image: "sports-duffel-bag.jpeg",
         price: 74999,
-        category: "everyday",
-        tag: "Sports"
+        category: "everyday"
     },
     {
         name: "Student Laptop Bag",
         image: "student-laptop-bag.jpeg",
         price: 79999,
-        category: "school",
-        tag: "Student Choice"
+        category: "school"
     },
     {
         name: "Tote Bag",
         image: "tote-bag.jpeg",
         price: 59999,
-        category: "everyday",
-        tag: "Everyday"
+        category: "everyday"
     },
     {
         name: "Work Lunch Bag",
         image: "work-lunch-bag.jpeg",
         price: 52999,
-        category: "school",
-        tag: "Work Ready"
+        category: "school"
     },
     {
         name: "Blue Basic Bag",
         image: "imagesblue-basic-bag.jpeg",
         price: 56999,
-        category: "everyday",
-        tag: "Everyday"
+        category: "everyday"
     }
 ];
 
-// HTML ELEMENTS
+// Get the HTML elements
 const productGrid = document.getElementById("productGrid");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
-const emptyState = document.getElementById("emptyState");
+const noProducts = document.getElementById("noProducts");
 
-// FORMAT PRICE IN NAIRA
+// Format prices in Nigerian Naira
 function formatPrice(price) {
-    return new Intl.NumberFormat("en-NG", {
-        style: "currency",
-        currency: "NGN",
-        maximumFractionDigits: 0
-    }).format(price);
+    return "₦" + price.toLocaleString("en-NG");
 }
 
-// CREATE WHATSAPP ORDER LINK
-function getWhatsAppLink(product) {
-    const message =
-        `I'd love to buy ${product.name} for ${formatPrice(product.price)}.`;
+// Create and display the product cards
+function displayProducts(items) {
+    productGrid.innerHTML = "";
 
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    noProducts.hidden = items.length !== 0;
+
+    items.forEach(function(product) {
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        // Product image
+        const image = document.createElement("img");
+        image.className = "product-image";
+        image.src = "images/" + product.image;
+        image.alt = product.name;
+        image.loading = "lazy";
+
+        // If an image cannot be found, show a clear message
+        image.onerror = function() {
+            image.onerror = null;
+            image.alt = product.name + " image unavailable";
+            image.style.objectFit = "contain";
+            image.style.padding = "20px";
+            image.src = "data:image/svg+xml;charset=UTF-8," +
+                encodeURIComponent(
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">' +
+                    '<rect width="100%" height="100%" fill="#fbe9ee"/>' +
+                    '<text x="50%" y="48%" text-anchor="middle" fill="#a94f70" font-size="22">Image not found</text>' +
+                    '<text x="50%" y="60%" text-anchor="middle" fill="#49383d" font-size="16">' +
+                    product.name +
+                    '</text></svg>'
+                );
+        };
+
+        // Product information
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        const name = document.createElement("h3");
+        name.className = "product-name";
+        name.textContent = product.name;
+
+        const price = document.createElement("p");
+        price.className = "product-price";
+        price.textContent = formatPrice(product.price);
+
+        // WhatsApp order message
+        const message = "Hello! I'd love to buy the " +
+            product.name + " for " + formatPrice(product.price) + ".";
+
+        const orderButton = document.createElement("a");
+        orderButton.className = "order-button";
+        orderButton.textContent = "Order on WhatsApp";
+        orderButton.href =
+            "https://wa.me/" + WHATSAPP_NUMBER +
+            "?text=" + encodeURIComponent(message);
+        orderButton.target = "_blank";
+        orderButton.rel = "noopener noreferrer";
+
+        // Put everything inside the product card
+        info.appendChild(name);
+        info.appendChild(price);
+        info.appendChild(orderButton);
+
+        card.appendChild(image);
+        card.appendChild(info);
+
+        productGrid.appendChild(card);
+    });
 }
 
-// DISPLAY PRODUCTS
-function displayProducts() {
-
-    const searchValue = searchInput.value.toLowerCase().trim();
+// Search and category filtering
+function filterProducts() {
+    const searchText = searchInput.value.toLowerCase().trim();
     const selectedCategory = categoryFilter.value;
 
-    const filteredProducts = products.filter(product => {
-
-        const matchesSearch =
-            product.name.toLowerCase().includes(searchValue);
+    const filteredProducts = products.filter(function(product) {
+        const matchesName = product.name.toLowerCase().includes(searchText);
 
         const matchesCategory =
             selectedCategory === "all" ||
             product.category === selectedCategory;
 
-        return matchesSearch && matchesCategory;
+        return matchesName && matchesCategory;
     });
 
-    if (filteredProducts.length === 0) {
-        productGrid.innerHTML = "";
-        emptyState.hidden = false;
-        return;
-    }
-
-    emptyState.hidden = true;
-
-    productGrid.innerHTML = filteredProducts.map(product => {
-
-        const categoryName =
-            product.category === "school"
-                ? "School & Work"
-                : product.category === "special"
-                ? "Special Styles"
-                : "Everyday Bags";
-
-        return `
-            <div class="product-card">
-
-                <a
-                    class="product-image-wrap"
-                    href="${getWhatsAppLink(product)}"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Order ${product.name} on WhatsApp"
-                >
-
-                    <img
-                        src="images/${product.image}"
-                        alt="${product.name}"
-                        class="product-image"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.parentElement.innerHTML='<p style=&quot;padding:20px;text-align:center;color:#b96e83&quot;>Image not found. Check filename.</p>';"
-                    >
-
-                    <span class="product-tag">
-                        ${product.tag}
-                    </span>
-
-                </a>
-
-                <div class="product-info">
-
-                    <p class="product-category">
-                        ${categoryName}
-                    </p>
-
-                    <h3 class="product-name">
-                        ${product.name}
-                    </h3>
-
-                    <div class="product-bottom">
-
-                        <span class="product-price">
-                            ${formatPrice(product.price)}
-                        </span>
-
-                        <a
-                            href="${getWhatsAppLink(product)}"
-                            target="_blank"
-                            rel="noopener"
-                            class="order-button"
-                        >
-                            Order Now ↗
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-        `;
-
-    }).join("");
+    displayProducts(filteredProducts);
 }
 
-// SEARCH FUNCTION
-searchInput.addEventListener("input", displayProducts);
+// Listen for search input
+searchInput.addEventListener("input", filterProducts);
 
-// CATEGORY FILTER
-categoryFilter.addEventListener("change", displayProducts);
+// Listen for category selection
+categoryFilter.addEventListener("change", filterProducts);
 
-// MOBILE MENU
+// Mobile navigation
 const menuToggle = document.getElementById("menuToggle");
 const navbar = document.getElementById("navbar");
 
-menuToggle.addEventListener("click", () => {
-    navbar.classList.toggle("open");
+menuToggle.addEventListener("click", function() {
+    navbar.classList.toggle("active");
 });
 
-// CLOSE MOBILE MENU AFTER CLICKING A LINK
-navbar.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        navbar.classList.remove("open");
+// Close mobile navigation after clicking a link
+navbar.querySelectorAll("a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navbar.classList.remove("active");
     });
 });
 
-// LOAD PRODUCTS WHEN WEBSITE OPENS
-displayProducts();
+// Display all 20 bags when the website opens
+displayProducts(products);
