@@ -1,6 +1,6 @@
 
 // WhatsApp number in international format
-const WHATSAPP_NUMBER = "2348161852605";
+const WHATSAPP_NUMBER = "2348161825605";
 
 // All 20 products
 const products = [
@@ -120,7 +120,7 @@ const products = [
     },
     {
         name: "Blue Basic Bag",
-        image: "imagesblue-basic-bag.jpeg",
+        image: "blue-basic-bag.jpeg",
         price: 56999,
         category: "everyday"
     }
